@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinda Redo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0f172a;
+      color: #e5e7eb;
+      overflow-x: hidden;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    /* === Navbar === */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      z-index: 1000;
+      margin-bottom: 30px;
+    }
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      font-size: 16px;
+    }
+    nav a:hover {
+      color: #60a5fa;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-top: 15px;
+      color: #f3f4f6;
+    }
+
+    p {
+      font-size: 16px;
+      margin-top: 5px;
+      color: #9ca3af;
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #60a5fa;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      margin-top: 30px;
+      margin-bottom: 20px;
+    }
+
+    .section {
+      margin: 50px auto;
+      max-width: 850px;
+      padding: 0 15px;
+      text-align: justify;
+      line-height: 1.8;
+    }
+
+    .section h3 {
+      font-size: 22px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .highlight {
+      color: #60a5fa;
+      font-weight: bold;
+    }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .image-gallery img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .image-gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .buttons {
+      margin-top: 40px;
+    }
+
+    .btn {
+      background-color: #60a5fa;
+      color: white;
+      padding: 12px 22px;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin: 10px;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #3b82f6;
+    }
+
+    /* === Favorite Things (from codingan 1) === */
+    .favorites {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .fav-card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .fav-card:hover {
+      transform: translateY(-5px);
+    }
+    .fav-card h4 {
+      margin-bottom: 10px;
+      color: #f3f4f6;
+    }
+    .fav-card p {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    /* === Map Container (from codingan 1) === */
+    .map-container {
+      margin-top: 30px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* === Contact Form (from codingan 1) === */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    input, textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+    }
+    textarea {
+      resize: none;
+    }
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #60a5fa;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #3b82f6;
+    }
+
+    /* === Socials container from codingan 2 === */
+    .socials {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+    .socials a {
+      color: #9ca3af;
+      transition: color 0.3s ease;
+    }
+    .socials a:hover {
+      color: #60a5fa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #94a3b8;
+      font-size: 14px;
+      margin-top: 60px;
+    }
+
+   @media (max-width: 600px) {
+  body {
+    padding: 20px 10px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .profile-pic {
+    width: 120px;
+    height: 120px;
+    margin: 20px auto;
+    display: block;
+  }
+
+  .section {
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center; /* supaya paragraf rata tengah */
+  }
+
+  .image-gallery {
+    grid-template-columns: 1fr; /* jadi 1 kolom */
+    gap: 12px;
+  }
+
+  .image-gallery img {
+    height: 150px;
+  }
+
+  .polaroid-stack {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* jarak antar foto */
+  }
+
+  .polaroid-stack img {
+    width: 70%;
+    max-width: 250px;
+    transform: rotate(0); /* biar lurus di HP */
+  }
+
+  form {
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+  }
+
+  input, textarea, button {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+
+  .socials {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- === NAVBAR from codingan 1 === -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#Spotify Playlist">Playlist</a>
+    <a href="#favorites">Favorites</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <h1>Shinda Redo</h1>
+  <img src="Home - Palestra _ Juliana Goes.jpeg" alt="Shinda's Photo" class="profile-pic" />
+  <h2>Student | 19 Years Old | Male</h2>
+
+  <div class="section" id="about">
+    <center><p>Berlari-lari di alam mimpiku</p></center>
+    <br />
+    <h3>About Me</h3>
+    <p>
+      Hi! I am <span class="highlight">Shinda Redo</span>, a 19-year-old student with a deep love for
+      <span class="highlight">nature and adventure</span>. I enjoy hiking, exploring new places, and breathing in the fresh
+      mountain or forest air. Nature gives me peace and clarity.
+    </p>
+    <p>
+      I believe life isn’t just about routines. It’s about <span class="highlight">finding meaning and joy</span> in each journey.
+      That’s why I seek new experiences that help me grow, open my mind, and bring happiness.
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>My Interests</h3>
+    <p>
+      Apart from nature, I’m interested in technology, music, and art. I love learning how systems work and exploring how creativity and tech can blend together. Music is my therapy, and sketching helps me express what words can’t.
+    </p>
+  </div>
+
+  <div class="section" id="Spotify Playlist" style="text-align: center; margin-top: 50px;">
+    <h3 style="color: #60a5fa; margin-bottom: 20px;">My Spotify Playlist</h3>
+    <iframe 
+      src="https://open.spotify.com/embed/playlist/26ASeZMTZrASsswl08sGHo?si=jnWIKZ2DT8qXWo1Bw45raQ" 
+      width="320" 
+      height="380" 
+      frameborder="0" 
+      allowtransparency="true" 
+      allow="encrypted-media; clipboard-write"
+      style="border-radius: 12px; box-shadow: 0 6px 20px rgba(96, 165, 250, 0.5);"
+      title="Spotify Playlist"
+    ></iframe>
+  </div>
+
+  <div class="image-gallery">
+    <img src="foto 3.jpeg" alt="Sketch" />
+    <img src="download (1).jpeg" alt="Mountain" />
+    <img src="download.jpeg" alt="Nature" />
+    <img src="Biz okeye değil pubg arıyoruz 4_kisiyi 🖤.jpeg" alt="Sketch" />
+    <img src="foto 2.jpeg" alt="Forest" />
+    <img src="rinjani.jpeg" alt="Sketch" />
+    <img src="I Wanna Be Yours - Artic Monkeys.jpeg" alt="Forest" />
+    <img src="foto1.jpeg" alt="Sketch" />
+    <img src="Soulmate sketch.jpeg" alt="Sketch" />
+    <img src="alam☘️.jpg" alt="Sketch" />
+  </div>
+
+  <div class="section">
+    <h3>Favorite Quotes</h3>
+    <p>
+      “Not all those who wander are lost.” – J.R.R. Tolkien<br />
+      “Life begins at the end of your comfort zone.” – Neale Donald Walsch
+    </p>
+  </div>
+
+  <!-- === Favorite Things from codingan 1 === -->
+  <div id="favorites" class="section">
+    <h3>Favorite Things</h3>
+    <div class="favorites">
+      <div>
+        <h4>Hobby</h4>
+        <p>Try and learn new things</p>
+      </div>
+      <div>
+        <h4>Music</h4>
+        <p>Kepalaradio - No Suprises</p>
+      </div>
+      <div>
+        <h4>Food</h4>
+        <p>Pecel lele</p>
+      </div>
+      
+    
+      </div>
+    </div>
+  </div>
+  <div class="polaroid-stack">
+  <img src="foto 3.jpeg" alt="Foto 2">
+  <img src="WhatsApp Image 2025-09-04 at 13.23.08.jpeg" alt="Foto 3">
+  
+</div>
+
+<style>
+.polaroid-stack {
+  display: flex;
+  justify-content: center;
+  gap: -40px;
+  margin-top: 40px;
+}
+.polaroid-stack img {
+  width: 180px;
+  border: 5px solid white;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  transform: rotate(-5deg);
+  transition: transform 0.3s;
+}
+.polaroid-stack img:nth-child(2) {
+  transform: rotate(3deg);
+}
+.polaroid-stack img:nth-child(3) {
+  transform: rotate(-2deg);
+}
+.polaroid-stack img:hover {
+  transform: scale(1.05) rotate(0);
+  z-index: 5;
+}
+</style>
+
+
+
+
+
+  <!-- === Contact Section from codingan 1 === -->
+<div id="contact" class="section">
+  <h3>Contact Me</h3>
+  <form id="contactForm" action="https://formspree.io/f/movnpepk" method="POST">
+    <input type="text" name="name" placeholder="Nama" required />
+    <input type="email" name="email" placeholder="Email" required />
+    <textarea name="message" rows="5" placeholder="Pesan..." required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <p id="status" style="margin-top:15px; text-align:center; color:#60a5fa; font-weight:500;"></p>
+</div>
+
+<script>
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("status");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.innerHTML = "⏳ Sedang mengirim...";
+    let data = new FormData(form);
+
+    try {
+      let res = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        status.innerHTML = "✅ Success";
+        form.reset();
+      } else {
+        status.innerHTML = "❌ Error";
+      }
+    } catch (error) {
+      status.innerHTML = "❌ error, cek koneksi internet.";
+    }
+  });
+</script>
+
+
+  <!-- === Social Media Links from codingan 2 === -->
+  <div class="socials" aria-label="Social media links">
+    <a href="https://www.instagram.com/shindaredooo" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+      <svg width="32" height="32" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5a3.75 3.75 0 0 0 3.75-3.75v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.5 2.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-4.25 1.5a4.75 4.75 0 1 1 0 9.5 4.75 4.75 0 0 1 0-9.5z"/>
+      </svg>
+    </a>
+    <a href="https://www.tiktok.com/@tututbelatung" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+      <svg width="32" height="32" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M9.5 3v12.5a3.5 3.5 0 1 1-3.5-3.5v-3a7 7 0 0 0 7 7 7 7 0 0 0 7-7V7h-3v5a4 4 0 0 1-4 4 4 4 0 0 1-4-4V3z"/>
+      </svg>
+    </a>
+  </div>
+
+  <footer>
+    &copy; 2025 - Shinda Redo | sindapyk@gmail.com
+  </footer>
+
+</body>
+</html>
